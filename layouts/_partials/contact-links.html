@@ -1,0 +1,17 @@
+{{ $zh := eq .Language.Lang "zh" }}
+<div class="profile-links" aria-label="{{ cond $zh "学术与联系" "Profiles and contact" }}" role="group">
+  {{ $email := cond $zh "邮件 · kan.ma@cityu.edu.hk" "Email · kan.ma@cityu.edu.hk" }}
+  <a href="mailto:kan.ma@cityu.edu.hk" title="{{ $email }}" aria-label="{{ $email }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+  </a>
+  <a href="https://hk.linkedin.com/in/kan-ma-19091869" title="LinkedIn · Kan Ma" aria-label="LinkedIn · Kan Ma">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon"><rect x="1" y="1" width="22" height="22" rx="4"/><path class="cutout" d="M5 9.5h3V19H5z M11 9.5h2.9v1.2c1.7-2.5 6.3-2.1 6.3 2.7V19h-3v-5c0-2.6-3.2-2.6-3.2.1V19h-3z"/><circle class="cutout" cx="6.5" cy="6.4" r="1.6"/></svg>
+  </a>
+  {{ $scholar := cond $zh "Google 学术 · 馬衎" "Google Scholar · Kan Ma" }}
+  <a href="https://scholar.google.com/citations?user=oewEs98AAAAJ&amp;hl={{ cond $zh "zh-CN" "en" }}" title="{{ $scholar }}" aria-label="{{ $scholar }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon"><path d="M.5 9 12 2l11.5 7L12 16z"/><path d="M5 13.5 12 18l7-4.5v3.8q-7 6-14 0z"/></svg>
+  </a>
+  <a href="https://orcid.org/0000-0001-5729-5477" title="ORCID · Kan Ma" aria-label="ORCID · Kan Ma">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon"><circle cx="12" cy="12" r="11"/><path class="cutout" d="M6.5 9h1.9v9H6.5z"/><circle class="cutout" cx="7.45" cy="6.4" r="1.2"/><path d="M11 7.3h2.5a5 5 0 0 1 0 10H11z" fill="none" stroke="var(--footer-bg)" stroke-width="1.7"/></svg>
+  </a>
+</div>

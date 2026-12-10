@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $zh := eq .Language.Lang "zh" }}
+{{ $section := .Params.sectionID }}
+<div class="wrap section-page section-{{ $section }}">
+  <header class="section-title"><h1>{{ .Title }}</h1></header>
+  {{ if eq $section "publications" }}
+    {{ partial "publications.html" . }}
+  {{ else if eq $section "members" }}
+    {{ partial "members.html" . }}
+  {{ else if eq $section "research" }}
+    <article class="research-feature">{{ .Content }}</article>
+  {{ else if eq $section "techniques" }}
+    <article class="prose">{{ .Content }}</article>
+  {{ else }}
+    <div class="reading-layout">
+      {{ with index hugo.Data.submenus $section }}
+        <nav class="contents-list" aria-label="{{ cond $zh "本页目录" "On this page" }}">{{ range . }}<a href="#{{ .id }}">{{ index . $.Language.Lang }}</a>{{ end }}</nav>
+      {{ end }}
+      <article class="prose">{{ .Content }}</article>
+    </div>
+  {{ end }}
+</div>
+{{ end }}

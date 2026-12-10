@@ -1,0 +1,10 @@
+{{ $zh := eq .Language.Lang "zh" }}
+<figure class="loop-figure">
+  <div class="loop-images">
+    <img class="loop-field" src="{{ "images/frank-loop-field.webp" | relURL }}" alt="{{ cond $zh "辐照后的 ES1 合金，标出了 D、E、F 三个位错环的位置" "Irradiated ES1 alloy with dislocation loops D, E and F marked" }}">
+    <img src="{{ "images/frank-loop-circular.webp" | relURL }}" alt="{{ cond $zh "D 区域的圆形位错环，标尺 20 纳米" "Circular loop in area D, scale bar 20 nm" }}">
+    <img src="{{ "images/frank-loop-segmented.webp" | relURL }}" alt="{{ cond $zh "F 区域的分段位错环，标尺 20 纳米" "Segmented loop in area F, scale bar 20 nm" }}">
+  </div>
+  <figcaption><strong>{{ cond $zh "辐照合金中的 Frank 位错环" "Frank loops in an irradiated alloy" }}</strong>
+  </figcaption>
+</figure>

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "postdocs",
+    "zh": "博士后",
+    "en": "Postdocs",
+    "members": [
+      {
+        "photo": "xianbing-zhang.webp",
+        "en": "Dr. Xianbing Zhang",
+        "zh": "张先兵博士",
+        "role": {
+          "en": "Postdoctoral researcher",
+          "zh": "博士后"
+        }
+      },
+      {
+        "photo": "jiawen-zhang.webp",
+        "en": "Dr. Jiawen Zhang",
+        "zh": "张家雯博士",
+        "role": {
+          "en": "Postdoctoral researcher",
+          "zh": "博士后"
+        }
+      }
+    ]
+  },
+  {
+    "id": "phd-students",
+    "zh": "博士生",
+    "en": "PhD Students",
+    "members": [
+      {
+        "photo": "minghao-ma.webp",
+        "en": "Minghao Ma",
+        "zh": "马铭浩",
+        "role": {
+          "en": "PhD student",
+          "zh": "博士生"
+        }
+      },
+      {
+        "photo": "chuntao-zhou.webp",
+        "en": "Chuntao Zhou",
+        "zh": "周春桃",
+        "role": {
+          "en": "PhD student",
+          "zh": "博士生"
+        }
+      },
+      {
+        "photo": "houlin-he.webp",
+        "en": "Houlin He",
+        "zh": "何厚霖",
+        "role": {
+          "en": "PhD student",
+          "zh": "博士生"
+        }
+      },
+      {
+        "photo": "wenming-deng.webp",
+        "en": "Wenmin Deng",
+        "zh": "邓文敏",
+        "role": {
+          "en": "Visiting PhD student with Sun Yat-sen University",
+          "zh": "访问博士生（中山大学）"
+        }
+      }
+    ]
+  },
+  {
+    "id": "masters-students",
+    "zh": "硕士生",
+    "en": "Master’s Students",
+    "members": [
+      {
+        "photo": "luobin-yu.webp",
+        "en": "Luobin Yu",
+        "zh": "于洛宾",
+        "role": {
+          "en": "MSc student",
+          "zh": "硕士生"
+        }
+      }
+    ]
+  },
+  {
+    "id": "previous-members",
+    "zh": "往届成员",
+    "en": "Previous Group Members",
+    "members": [
+      {
+        "photo": "tom-blackburn.webp",
+        "en": "Dr. Tom Blackburn",
+        "zh": "Dr. Tom Blackburn",
+        "role": {
+          "en": "Former PhD student · Co-supervision with the University of Birmingham",
+          "zh": "往届博士生 · 与伯明翰大学共同指导"
+        }
+      },
+      {
+        "photo": "shengnan-yang.webp",
+        "en": "Dr. Shengnan Yang",
+        "zh": "杨胜男博士",
+        "role": {
+          "en": "Former postdoctoral researcher",
+          "zh": "曾任博士后"
+        }
+      }
+    ]
+  }
+]

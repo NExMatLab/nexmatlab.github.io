@@ -1,0 +1,13 @@
+<section class="research-panel{{ if .Get "context" }} research-context{{ end }}">
+  <div class="prose">{{ .Page.RenderString (dict "display" "block") .Inner }}</div>
+  {{ if .Get "context" }}
+    <div class="context-figures">
+      {{ range .Page.Params.contextFigures }}
+        <figure>
+          <img src="{{ printf "images/%s" .image | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}">
+          <figcaption>{{ .caption }}</figcaption>
+        </figure>
+      {{ end }}
+    </div>
+  {{ end }}
+</section>

@@ -1,0 +1,88 @@
+{{ define "main" }}
+{{ $zh := eq .Language.Lang "zh" }}
+{{ $research := site.GetPage "/research" }}
+<section class="wrap welcome">
+  <div class="intro">
+    <h1>{{ .Params.welcome }}</h1>
+    {{ .Content }}
+  </div>
+  <figure class="welcome-profile">
+    <div class="welcome-photo">
+      <img src="{{ "images/kan-ma-home.webp" | relURL }}" width="960" height="960" alt="{{ cond $zh "馬衎的个人照片" "Kan Ma" }}" fetchpriority="high">
+    </div>
+    <figcaption><a href="{{ (site.GetPage "/kan-ma").RelPermalink }}">{{ cond $zh "认识馬衎" "Meet Kan Ma" }}</a></figcaption>
+  </figure>
+</section>
+<section class="wrap directions" aria-label="{{ $research.Title }}">
+  <div class="direction-grid">
+    {{ range .Params.directions }}
+    <article id="focus-{{ .anchor }}">
+      <a href="{{ $research.RelPermalink }}#{{ .anchor }}">
+        <img src="{{ .image | relURL }}" width="1200" height="600" alt="{{ .alt }}">
+        <h2>{{ .title }}</h2>
+      </a>
+      <p>{{ .summary }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+<section class="wrap stories"><div class="sectionhead"><h2>{{ cond $zh "代表研究" "Research Highlights" }}</h2><a href="{{ (site.GetPage "/publications").RelPermalink }}">{{ cond $zh "全部论文" "All publications" }}</a></div><div class="story-grid">
+<article>
+  <figure>
+    <a class="highlight-image" href="{{ "images/tahkola-screening-fig1.webp" | relURL }}">
+      <img loading="lazy" src="{{ "images/tahkola-screening-fig1.webp" | relURL }}" alt="{{ cond $zh "从一亿种合金成分到实验验证的筛选流程，点击查看大图" "Screening workflow from a hundred million alloy compositions to experimental validation. Open full-size figure." }}">
+    </a>
+  </figure>
+  <small>npj Computational Materials · 2026</small><h3><a href="https://doi.org/10.1038/s41524-026-02113-x">{{ cond $zh "从一亿种成分中筛选铬基高温合金" "Screening a hundred million chromium alloy compositions" }}</a></h3><p>{{ cond $zh "用深度学习预测相组成，再通过合金制备与时效实验检验候选成分。" "A deep-learning surrogate predicts phase fractions before candidate alloys are synthesized and aged." }}</p></article>
+<article>
+  <figure>
+    <div class="highlight-image">
+      <img loading="lazy" src="{{ "images/frank-loop-circular.webp" | relURL }}" alt="{{ cond $zh "圆形 Frank 位错环的透射电镜图" "Transmission electron micrograph of a circular Frank loop" }}">
+      <img loading="lazy" src="{{ "images/frank-loop-segmented.webp" | relURL }}" alt="{{ cond $zh "具有直线段的 Frank 位错环的透射电镜图" "Transmission electron micrograph of a Frank loop with straight segments" }}">
+    </div>
+  </figure>
+  <small>Science Advances · 2025</small><h3><a href="https://doi.org/10.1126/sciadv.adq4070">{{ cond $zh "从位错环的形貌读懂辐照缺陷" "Reading irradiation defects from dislocation loop shapes" }}</a></h3><p>{{ cond $zh "结合层错能与 Frank 位错环的形貌，辨认面心立方金属中的辐照缺陷。" "Frank loop shapes and stacking fault energy help identify irradiation defects in face-centred cubic metals." }}</p></article></div></section>
+{{ with site.GetPage "/news" }}
+{{ $items := slice }}
+{{ range .Fragments.Headings }}{{ $items = $items | append .Headings }}{{ end }}
+{{ $items = first 7 $items }}
+<section class="wrap updates">
+  <header>
+    <h2 id="recent-news">{{ cond $zh "近期动态" "Recent news" }}</h2>
+    <a href="{{ .RelPermalink }}">{{ cond $zh "全部新闻" "All news" }}</a>
+  </header>
+  <nav class="news-feed" aria-labelledby="recent-news">
+    {{ $url := .RelPermalink }}
+    <div class="feed-track">
+    {{ range $copy := seq 2 }}
+    <ul role="list"{{ if eq $copy 2 }} aria-hidden="true"{{ end }}>
+      {{ range $items }}
+        {{ $parts := split (.Title | plainify) " · " }}
+        <li><a href="{{ $url }}#{{ .ID }}"{{ if eq $copy 2 }} tabindex="-1"{{ end }}>
+          {{ if gt (len $parts) 1 }}
+            <span class="feed-date">{{ index $parts 0 }}</span>
+            <span class="feed-title">{{ delimit (after 1 $parts) " · " }}</span>
+          {{ else }}
+            <span class="feed-title">{{ index $parts 0 }}</span>
+          {{ end }}
+        </a></li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    </div>
+  </nav>
+</section>
+{{ end }}
+{{ with .Params.invitation }}
+<section class="wrap invitation">
+  <h2>{{ .title }}</h2>
+  <div>
+    <ol role="list">
+      <li><span aria-hidden="true">{{ cond $zh "（1）" "(1)" }}&nbsp;</span><span>{{ .applications | markdownify }}</span></li>
+      <li><span aria-hidden="true">{{ cond $zh "（2）" "(2)" }}&nbsp;</span><span>{{ .collaboration }}</span></li>
+    </ol>
+    <a href="mailto:kan.ma@cityu.edu.hk">{{ .contact }}</a>
+  </div>
+</section>
+{{ end }}
+{{ end }}

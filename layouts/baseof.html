@@ -1,0 +1,44 @@
+{{ $zh := eq .Language.Lang "zh" }}
+<!doctype html><html lang="{{ cond $zh "zh-Hans" "en" }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}NExMat Lab</title>
+<script src="{{ "js/theme.js" | relURL }}"></script>
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+{{ block "page-head" . }}{{ end }}
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+</head><body>
+<a class="skip" href="#main">{{ cond $zh "跳到正文" "Skip to content" }}</a>
+<header class="art-banner">
+<div class="wrap mast">
+<a class="logo" href="{{ site.Home.RelPermalink }}" aria-label="NExMat Lab · Nuclear and Extreme Materials">{{ readFile "static/images/nexmat.svg" | safeHTML }}</a>
+{{ partial "header-tools.html" . }}
+</div>
+</header>
+<div class="navband"><nav class="wrap" aria-label="{{ cond $zh "主导航" "Main navigation" }}">
+<a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>{{ site.Home.Title }}</a>
+{{ range site.RegularPages.ByWeight }}{{ $p := . }}<div class="navitem"><a href="{{ .RelPermalink }}" {{ if eq .RelPermalink $.RelPermalink }}aria-current="page"{{ end }}>{{ .Title }}</a>
+{{ with index hugo.Data.submenus .Params.sectionID }}<details><summary aria-label="{{ $p.Title }} · {{ cond $zh "子菜单" "submenu" }}">⌄</summary><div class="drop">{{ range . }}<a href="{{ $p.RelPermalink }}#{{ .id }}">{{ index . $.Language.Lang }}</a>{{ end }}</div></details>{{ end }}</div>{{ end }}
+</nav></div>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="contact-footer">
+  <div class="wrap contact-inner">
+    <h2>{{ cond $zh "联系方式" "Contact" }}</h2>
+    <address>
+      <div>
+        <strong>{{ cond $zh "馬衎" "Kan Ma" }}</strong>
+        <p>{{ cond $zh "邮箱" "Email" }} · kan.ma@cityu.edu.hk</p>
+        <p>{{ cond $zh "电话" "Phone" }} · +852 3442 5376</p>
+        {{ partial "contact-links.html" . }}
+      </div>
+      <div>
+        <strong>{{ cond $zh "通讯地址" "Postal address" }}</strong>
+        {{ if $zh }}
+        <p>香港九龙塘达之路83号<br>香港城市大学机械工程学系<br>杨建文学术楼 B6722 室</p>
+        {{ else }}
+        <p>Room B6722, Yeung Kin Man Academic Building<br>Department of Mechanical Engineering, City University of Hong Kong<br>83 Tat Chee Avenue, Kowloon Tong, Hong Kong</p>
+        {{ end }}
+      </div>
+    </address>
+  </div>
+</footer>
+<script>document.addEventListener('click',e=>{for(const d of document.querySelectorAll('nav details[open]')) if(!d.contains(e.target)) d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('nav details[open]')){d.open=false;d.querySelector('summary').focus()}});</script></body></html>

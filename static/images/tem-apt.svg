@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+  <defs>
+    <linearGradient id="ground" x2=".95" y2="1">
+      <stop stop-color="#0a1d32"/><stop offset="1" stop-color="#133b4c"/>
+    </linearGradient>
+    <radialGradient id="screen">
+      <stop stop-color="#20525d"/><stop offset=".83" stop-color="#122e3a"/><stop offset="1" stop-color="#0c2330"/>
+    </radialGradient>
+    <radialGradient id="spot">
+      <stop stop-color="#fff"/><stop offset=".21" stop-color="#d9fff1"/>
+      <stop offset=".40" stop-color="#7cebd5" stop-opacity=".8"/><stop offset="1" stop-color="#61cabc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#24455b"/><stop offset=".42" stop-color="#81aebe"/>
+      <stop offset=".65" stop-color="#557c91"/><stop offset="1" stop-color="#263f53"/>
+    </linearGradient>
+    <pattern id="atoms" width="12" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.3" fill="#bcdae1"/><circle cx="9" cy="8" r="2.3" fill="#88b0bf"/>
+    </pattern>
+    <pattern id="reciprocal" width="23" height="23" patternUnits="userSpaceOnUse" x="-11.5" y="-11.5">
+      <circle cx="11.5" cy="11.5" r="6" fill="url(#spot)"/>
+    </pattern>
+    <radialGradient id="falloff">
+      <stop offset=".18" stop-color="white"/><stop offset=".95" stop-color="#444"/>
+    </radialGradient>
+    <mask id="spot-mask"><circle r="89" fill="url(#falloff)"/></mask>
+    <path id="foil" d="M97 109l78-12 22 11-79 13z"/>
+    <path id="tip" d="M399 300l23-75q28-28 56 0l23 75z"/>
+  </defs>
+  <style>
+    .electron { stroke-dasharray: .12 .88; animation: travel 1.6s linear infinite; }
+    @keyframes travel { to { stroke-dashoffset: -1; } }
+    .reflections { animation: expose 1.6s ease-in-out infinite; }
+    @keyframes expose { 0%,100% {opacity:.76} 65% {opacity:1} }
+    /* Five synchronized pulses share one clock. Each atom remains at its
+       detector coordinate until the entire specimen resets. */
+    .layer circle {
+      fill: #b4d5df;
+      animation: var(--pulse) 10s linear infinite;
+    }
+    @keyframes pulse-1 {
+      0%, 6% { transform: translate(0,0); fill: #b4d5df; opacity: 1; }
+      7% { fill: #ffd19c; animation-timing-function: ease-in; }
+      17% { transform: translate(var(--dx),var(--dy)); fill: #ffe3ad; opacity: 1; }
+      21%, 100% { transform: translate(var(--dx),var(--dy)); fill: #e9aa72; opacity: .58; }
+    }
+    @keyframes pulse-2 {
+      0%, 24% { transform: translate(0,0); fill: #b4d5df; opacity: 1; }
+      25% { fill: #ffd19c; animation-timing-function: ease-in; }
+      35% { transform: translate(var(--dx),var(--dy)); fill: #ffe3ad; opacity: 1; }
+      39%, 100% { transform: translate(var(--dx),var(--dy)); fill: #e9aa72; opacity: .58; }
+    }
+    @keyframes pulse-3 {
+      0%, 42% { transform: translate(0,0); fill: #b4d5df; opacity: 1; }
+      43% { fill: #ffd19c; animation-timing-function: ease-in; }
+      53% { transform: translate(var(--dx),var(--dy)); fill: #ffe3ad; opacity: 1; }
+      57%, 100% { transform: translate(var(--dx),var(--dy)); fill: #e9aa72; opacity: .58; }
+    }
+    @keyframes pulse-4 {
+      0%, 60% { transform: translate(0,0); fill: #b4d5df; opacity: 1; }
+      61% { fill: #ffd19c; animation-timing-function: ease-in; }
+      71% { transform: translate(var(--dx),var(--dy)); fill: #ffe3ad; opacity: 1; }
+      75%, 100% { transform: translate(var(--dx),var(--dy)); fill: #e9aa72; opacity: .58; }
+    }
+    @keyframes pulse-5 {
+      0%, 78% { transform: translate(0,0); fill: #b4d5df; opacity: 1; }
+      79% { fill: #ffd19c; animation-timing-function: ease-in; }
+      89% { transform: translate(var(--dx),var(--dy)); fill: #ffe3ad; opacity: 1; }
+      93%, 100% { transform: translate(var(--dx),var(--dy)); fill: #e9aa72; opacity: .58; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .electron, .reflections, .layer circle { animation: none; }
+    }
+  </style>
+
+  <rect width="600" height="300" fill="url(#ground)"/>
+  <path d="M300 15v270" stroke="#94bfc7" opacity=".32"/>
+  <g fill="#deeff0" font-family="Arial,sans-serif" font-weight="600" font-size="20" letter-spacing="2">
+    <text x="18" y="32">TEM</text><text x="319" y="32">APT</text>
+  </g>
+
+  <!-- Parallel incident electrons, a thin crystal and a projected diffraction pattern. -->
+  <g transform="translate(149 227) scale(1 .56)">
+    <circle r="98" fill="url(#screen)" stroke="#698d99" stroke-width="1.8"/>
+    <circle r="91" fill="none" stroke="#395868"/>
+    <g transform="rotate(-12)" mask="url(#spot-mask)" class="reflections">
+      <circle r="89" fill="url(#reciprocal)"/>
+    </g>
+    <circle r="10" fill="url(#spot)"/>
+  </g>
+  <g stroke="#81d6cc" stroke-width="1.3" fill="none">
+    <path opacity=".40" d="M138 20v87m11-87v88m11-88v87"/>
+    <path opacity=".43" d="M149 112l-67 123m67-123v115m0-115 67 107"/>
+    <g class="electron" stroke="#c5fff1" stroke-width="2.4">
+      <path pathLength="1" d="M138 20v87"/><path pathLength="1" d="M149 20v88"/><path pathLength="1" d="M160 20v87"/>
+      <path pathLength="1" d="M149 112l-67 123"/><path pathLength="1" d="M149 112v115"/><path pathLength="1" d="M149 112l67 107"/>
+    </g>
+  </g>
+  <path d="M97 109v5l21 12 79-13v-5l-79 13z" fill="#496c79"/>
+  <use href="#foil" fill="#395d67" stroke="#9fc6cd"/>
+  <use href="#foil" fill="url(#atoms)"/>
+
+  <!-- Pulsed field evaporation from surface sites to a position-sensitive detector. -->
+  <ellipse cx="450" cy="65" rx="100" ry="29" fill="#152735" stroke="#75929e"/>
+  <ellipse cx="450" cy="59" rx="100" ry="29" fill="url(#screen)" stroke="#94adb8"/>
+  <g fill="none" stroke="#527380" stroke-width=".9">
+    <ellipse cx="450" cy="59" rx="76" ry="21"/><ellipse cx="450" cy="59" rx="45" ry="12"/>
+    <path d="M354 59h192m-96-27v54m-66-47 132 40m-132 0 132-40"/>
+  </g>
+  <use href="#tip" fill="url(#metal)" stroke="#b0cbd1"/>
+  <use href="#tip" fill="url(#atoms)" opacity=".78"/>
+  <!-- The five exposed atomic rows form the curved apex above the solid shank. -->
+  <g class="layer" style="--pulse:pulse-1">
+    <circle cx="433" cy="170" r="2.5" style="--dx:-55px;--dy:-118px"/>
+    <circle cx="437" cy="165" r="2.5" style="--dx:-40px;--dy:-109px"/>
+    <circle cx="442" cy="161" r="2.5" style="--dx:-26px;--dy:-100px"/>
+    <circle cx="446" cy="159" r="2.5" style="--dx:-12px;--dy:-91px"/>
+    <circle cx="450" cy="158" r="2.5" style="--dx:3px;--dy:-105px"/>
+    <circle cx="454" cy="159" r="2.5" style="--dx:18px;--dy:-99px"/>
+    <circle cx="458" cy="161" r="2.5" style="--dx:32px;--dy:-96px"/>
+    <circle cx="463" cy="165" r="2.5" style="--dx:46px;--dy:-112px"/>
+    <circle cx="467" cy="170" r="2.5" style="--dx:61px;--dy:-112px"/>
+  </g>
+  <g class="layer" style="--pulse:pulse-2">
+    <circle cx="431" cy="180" r="2.5" style="--dx:-62px;--dy:-125px"/>
+    <circle cx="436" cy="175" r="2.5" style="--dx:-48px;--dy:-115px"/>
+    <circle cx="440" cy="172" r="2.5" style="--dx:-32px;--dy:-107px"/>
+    <circle cx="445" cy="169" r="2.5" style="--dx:-18px;--dy:-117px"/>
+    <circle cx="450" cy="168" r="2.5" style="--dx:-4px;--dy:-110px"/>
+    <circle cx="455" cy="169" r="2.5" style="--dx:10px;--dy:-105px"/>
+    <circle cx="460" cy="172" r="2.5" style="--dx:24px;--dy:-121px"/>
+    <circle cx="464" cy="175" r="2.5" style="--dx:40px;--dy:-118px"/>
+    <circle cx="469" cy="180" r="2.5" style="--dx:54px;--dy:-119px"/>
+  </g>
+  <g class="layer" style="--pulse:pulse-3">
+    <circle cx="429" cy="191" r="2.5" style="--dx:-58px;--dy:-133px"/>
+    <circle cx="434" cy="186" r="2.5" style="--dx:-43px;--dy:-123px"/>
+    <circle cx="440" cy="182" r="2.5" style="--dx:-30px;--dy:-131px"/>
+    <circle cx="445" cy="180" r="2.5" style="--dx:-15px;--dy:-124px"/>
+    <circle cx="450" cy="179" r="2.5" style="--dx:0px;--dy:-116px"/>
+    <circle cx="455" cy="180" r="2.5" style="--dx:15px;--dy:-111px"/>
+    <circle cx="460" cy="182" r="2.5" style="--dx:30px;--dy:-127px"/>
+    <circle cx="466" cy="186" r="2.5" style="--dx:43px;--dy:-126px"/>
+    <circle cx="471" cy="191" r="2.5" style="--dx:58px;--dy:-127px"/>
+  </g>
+  <g class="layer" style="--pulse:pulse-4">
+    <circle cx="427" cy="202" r="2.5" style="--dx:-60px;--dy:-141px"/>
+    <circle cx="433" cy="196" r="2.5" style="--dx:-46px;--dy:-129px"/>
+    <circle cx="438" cy="192" r="2.5" style="--dx:-30px;--dy:-137px"/>
+    <circle cx="444" cy="190" r="2.5" style="--dx:-16px;--dy:-129px"/>
+    <circle cx="450" cy="190" r="2.5" style="--dx:-2px;--dy:-122px"/>
+    <circle cx="456" cy="190" r="2.5" style="--dx:12px;--dy:-137px"/>
+    <circle cx="462" cy="192" r="2.5" style="--dx:26px;--dy:-133px"/>
+    <circle cx="467" cy="196" r="2.5" style="--dx:42px;--dy:-132px"/>
+    <circle cx="473" cy="202" r="2.5" style="--dx:56px;--dy:-148px"/>
+  </g>
+  <g class="layer" style="--pulse:pulse-5">
+    <circle cx="425" cy="212" r="2.5" style="--dx:-54px;--dy:-148px"/>
+    <circle cx="431" cy="207" r="2.5" style="--dx:-39px;--dy:-153px"/>
+    <circle cx="438" cy="203" r="2.5" style="--dx:-26px;--dy:-144px"/>
+    <circle cx="444" cy="201" r="2.5" style="--dx:-11px;--dy:-136px"/>
+    <circle cx="450" cy="200" r="2.5" style="--dx:4px;--dy:-150px"/>
+    <circle cx="456" cy="201" r="2.5" style="--dx:19px;--dy:-144px"/>
+    <circle cx="462" cy="203" r="2.5" style="--dx:34px;--dy:-140px"/>
+    <circle cx="469" cy="207" r="2.5" style="--dx:47px;--dy:-156px"/>
+    <circle cx="475" cy="212" r="2.5" style="--dx:62px;--dy:-155px"/>
+  </g>
+</svg>

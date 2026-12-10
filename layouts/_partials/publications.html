@@ -1,0 +1,21 @@
+{{ $zh := eq .Language.Lang "zh" }}
+{{ $groups := slice (dict "id" "journal" "title" (cond $zh "期刊论文" "Journal articles")) (dict "id" "conference" "title" (cond $zh "会议论文" "Conference papers")) }}
+<div class="reading-layout">
+<nav class="contents-list pub-index" aria-label="{{ cond $zh "按类型和年份浏览" "Browse by type and year" }}">
+{{ range $groups }}{{ $group := . }}{{ $items := where hugo.Data.publications "category" .id }}
+  <a href="#{{ .id }}">{{ .title }} <small>{{ len $items }}</small></a>
+  <div>{{ range sort (uniq (apply $items "index" "." "year")) "value" "desc" }}<a href="#{{ $group.id }}-{{ . }}">{{ . }}</a>{{ end }}</div>
+{{ end }}
+</nav>
+<div class="bibliography">{{ range $groups }}
+  {{ $group := . }}{{ $items := where hugo.Data.publications "category" .id }}
+  <section id="{{ .id }}"><h2>{{ .title }}</h2>
+    {{ range sort (uniq (apply $items "index" "." "year")) "value" "desc" }}
+    <section class="year-group" id="{{ $group.id }}-{{ . }}"><h3>{{ . }}</h3><div>
+      {{ range where $items "year" . }}
+      {{ $link := .url }}{{ with .doi }}{{ $link = printf "https://doi.org/%s" . }}{{ end }}
+      <article class="paper" lang="en"><h4>{{ if $link }}<a href="{{ $link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h4><p>{{ .authors }}</p><i>{{ .reference }}</i></article>
+      {{ end }}
+    </div></section>{{ end }}
+  </section>{{ end }}
+</div></div>

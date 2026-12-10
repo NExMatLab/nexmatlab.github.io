@@ -1,0 +1,19 @@
+{{ $lang := .Language.Lang }}
+{{ range hugo.Data.members }}
+<section class="member-group" aria-labelledby="{{ .id }}">
+  <h2 id="{{ .id }}">{{ index . $lang }}</h2>
+  <ul class="member-list">
+    {{ range .members }}
+      <li>
+        <figure>
+          <img src="{{ printf "images/members/%s" .photo | relURL }}" width="440" height="550" alt="">
+          <figcaption>
+            {{ index . $lang }}
+            <small>{{ index .role $lang }}</small>
+          </figcaption>
+        </figure>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

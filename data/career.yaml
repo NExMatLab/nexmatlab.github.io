@@ -1,0 +1,90 @@
+education:
+  - start: "2017.10"
+    logo: psl.svg
+    end: "2020.12"
+    zh:
+      title: 物理化学博士研究
+      institution: 巴黎文理研究大学（PSL）
+      detail: 在法国原子能与替代能源委员会萨克雷中心研究合金的辐照损伤。
+    en:
+      title: Doctoral research in physical chemistry
+      institution: Université Paris Sciences et Lettres (PSL)
+      detail: Investigated radiation damage in alloys at CEA Saclay, France.
+  - start: "2015.09"
+    logo: sysu.png
+    end: "2017.06"
+    zh:
+      title: 核科学与技术硕士
+      institution: 中山大学
+      detail: 中法核工程与技术学院，工学硕士。在读期间获评中山大学 2015 大学生年度人物。
+    en:
+      title: Master of Engineering
+      institution: Sun Yat-sen University
+      detail: Nuclear Science and Technology, Sino-French Institute of Nuclear Engineering and Technology. Named one of the university’s 2015 Students of the Year.
+    url: https://www.sysu.edu.cn/news/info/2161/591771.htm
+  - start: "2011.09"
+    logo: sysu.png
+    end: "2015.06"
+    zh:
+      title: 核工程与核技术学士
+      institution: 中山大学
+      detail: 中法核工程与技术学院。
+    en:
+      title: Bachelor’s degree
+      institution: Sun Yat-sen University
+      detail: Nuclear Engineering and Technology, Sino-French Institute of Nuclear Engineering and Technology.
+appointments:
+  - start: "2025.01"
+    logo: birmingham.png
+    zh:
+      title: 荣誉研究员
+      institution: 伯明翰大学
+      detail: 与 Alexander Knowles 合作开展研究。
+    en:
+      title: Honorary Research Fellow
+      institution: University of Birmingham
+      detail: Conducts research with Alexander Knowles.
+  - start: "2024.11"
+    logo: cityu.svg
+    zh:
+      title: 助理教授
+      institution: 香港城市大学
+      detail: 机械工程学系，NExMat Lab 课题组负责人。
+    en:
+      title: Assistant Professor
+      institution: City University of Hong Kong
+      detail: Department of Mechanical Engineering. Leads NExMat Lab.
+  - start: "2024.04"
+    end: "2024.12"
+    logo: bayreuth.png
+    zh:
+      title: 洪堡青年研究员
+      institution: 拜罗伊特大学
+      detail: 与 Anke Silvia Ulrich 教授合作，研究用于聚光太阳能发电的铬基高温合金。
+    en:
+      title: Junior Humboldt Fellow
+      institution: University of Bayreuth
+      detail: Worked with Professor Anke Silvia Ulrich on chromium-based superalloys for concentrated solar power plants.
+    url: https://www.humboldt-centre.uni-bayreuth.de/de/fellows-and-grantees/interview_Ma/index.html
+  - start: "2021.05"
+    logo: birmingham.png
+    end: "2024.11"
+    zh:
+      title: 研究员
+      institution: 伯明翰大学
+      detail: 冶金与材料学院，极端环境材料研究组。
+    en:
+      title: Research Fellow
+      institution: University of Birmingham
+      detail: Materials for Extremes group, School of Metallurgy and Materials.
+  - start: "2017.10"
+    logo: cea.jpg
+    end: "2020.12"
+    zh:
+      title: 博士研究人员
+      institution: 法国原子能与替代能源委员会
+      detail: 萨克雷中心，物理冶金研究室（SRMP）。
+    en:
+      title: Doctoral Researcher
+      institution: CEA Saclay
+      detail: Physical Metallurgy Research Laboratory (SRMP), France.

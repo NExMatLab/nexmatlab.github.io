@@ -1,0 +1,41 @@
+{{ define "page-head" }}
+<link rel="stylesheet" href="{{ "css/profile.css" | relURL }}?v={{ sha256 (readFile "static/css/profile.css") }}">
+{{ end }}
+{{ define "main" }}
+{{ $zh := eq .Language.Lang "zh" }}
+<div class="profile-shell">
+<article class="biography">
+  <img class="portrait" src="{{ "images/kan-ma.jpg" | relURL }}" alt="{{ .Title }}" width="220" height="220">
+  <div class="bio-identity">
+  <h1>{{ .Title }} <span lang="{{ cond $zh "en" "zh" }}">{{ cond $zh "Kan Ma" "馬衎" }}</span></h1>
+  <p class="appointment">{{ cond $zh "助理教授 · 香港城市大学" "Assistant Professor · City University of Hong Kong" }}</p>
+  <p class="department">{{ cond $zh "机械工程学系" "Department of Mechanical Engineering" }}</p>
+  </div>
+  <div class="bio-text">{{ .Content }}</div>
+  <div class="bio-contact"><a href="mailto:kan.ma@cityu.edu.hk">kan.ma@cityu.edu.hk</a>
+    <div><a href="https://www.cityu.edu.hk/mne/people/academic-staff/mne-faculty/prof-ma-kan">{{ cond $zh "院系主页" "Faculty profile" }}</a><a href="https://orcid.org/0000-0001-5729-5477">ORCID</a></div>
+  </div>
+</article>
+<div class="career">
+  {{ range $group := slice "education" "appointments" }}
+  <section id="{{ $group }}">
+    <h2>{{ if eq $group "education" }}{{ cond $zh "教育背景" "Education" }}{{ else }}{{ cond $zh "科研经历" "Research Experience" }}{{ end }}</h2>
+    <ol class="experience-list">
+      {{ range sort (index hugo.Data.career $group) "start" "desc" }}
+      {{ $entry := index . $.Language.Lang }}
+      <li class="event-card">
+        <div class="event-meta">
+          <span class="dates">{{ .start }} — {{ .end | default (cond $zh "至今" "Present") }}</span>
+          <img class="institution-mark" src="{{ printf "images/institutions/%s" .logo | relURL }}" alt="">
+        </div>
+        <h3>{{ $entry.title }}</h3>
+        <div class="school">{{ $entry.institution }}</div>
+        {{ with $entry.detail }}<p>{{ . }}</p>{{ end }}
+        {{ with .url }}<a href="{{ . }}">{{ cond $zh "校方报道" "University record" }}</a>{{ end }}
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+</div></div>
+{{ end }}

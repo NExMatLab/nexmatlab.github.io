@@ -1,0 +1,12 @@
+baseURL = 'https://nexmatlab.github.io/'
+title = 'NExMat Lab'
+defaultContentLanguage = 'zh'
+disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap']
+[languages.zh]
+  label = '中文'
+  locale = 'zh-Hans'
+  weight = 1
+[languages.en]
+  label = 'English'
+  locale = 'en'
+  weight = 2

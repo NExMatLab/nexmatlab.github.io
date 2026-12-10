@@ -1,0 +1,5 @@
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
+{{- if and (eq .Page.Params.sectionID "news") (in .PlainText " · ") -}}
+  {{ $parts := split .PlainText " · " }}<span class="news-date">{{ index $parts 0 }}</span><span>{{ delimit (after 1 $parts) " · " }}</span>
+{{- else -}}{{ .Text }}{{- end -}}
+</h{{ .Level }}>

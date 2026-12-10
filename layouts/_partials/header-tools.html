@@ -1,0 +1,13 @@
+{{ $zh := eq .Language.Lang "zh" }}
+<div class="preferences">
+  <nav class="language-toggle" aria-label="{{ cond $zh "页面语言" "Page language" }}">
+    {{ range sort .AllTranslations "Language.Lang" }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" aria-label="{{ .Language.Label }}"{{ if eq .Language.Lang $.Language.Lang }} aria-current="page"{{ end }}>{{ cond (eq .Language.Lang "en") "Eng" "CN" }}</a>
+    {{ end }}
+  </nav>
+  {{ $dark := cond $zh "深色模式" "Dark mode" }}
+  <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-label="{{ $dark }}" aria-checked="false" title="{{ cond $zh "切换浅色或深色模式" "Switch light or dark mode" }}" hidden>
+    <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg></span>
+    <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.5A8.9 8.9 0 0 1 9.5 3.6a9 9 0 1 0 10.9 10.9Z"/></svg></span>
+  </button>
+</div>

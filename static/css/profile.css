@@ -1,0 +1,83 @@
+.profile-shell {
+  --study: #315c80;
+  --work: #176f72;
+  width: min(94%, 1020px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(44px, 5vw, 72px);
+  padding: clamp(32px, 4vw, 60px) 0;
+}
+[data-theme="dark"] .profile-shell {
+  --study: #9eb9ff;
+  --work: #83d5b7;
+}
+.biography {
+  width: min(94%, 900px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: clamp(170px, 17vw, 232px) minmax(0, 1fr);
+  grid-template-areas: "portrait identity" "portrait bio" "portrait contact";
+  align-content: start;
+  column-gap: clamp(24px, 4vw, 56px);
+}
+.portrait { grid-area: portrait; width: 100%; height: auto; display: block; object-fit: cover; }
+.bio-identity { grid-area: identity; }
+.biography h1, .career h2 { font-family: var(--display); font-weight: 550; line-height: 1.12; }
+.biography h1 { font-size: clamp(2.25rem, 4vw, 3.6rem); margin: 0 0 12px; letter-spacing: -.04em; }
+.biography h1 span { display: inline-block; font-size: .55em; color: var(--muted); letter-spacing: 0; margin-left: .2em; }
+.appointment { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 650; line-height: 1.5; }
+.department, .bio-text { color: var(--muted); }
+.department { font-size: clamp(1rem, 1.25vw, 1.125rem); margin-top: 2px; }
+.bio-text { grid-area: bio; max-width: 65ch; margin-top: 16px; line-height: 1.65; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); }
+.bio-contact { grid-area: contact; display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; font-size: 1rem; }
+.bio-contact div { display: flex; flex-wrap: wrap; gap: 18px; }
+.bio-contact a { text-decoration: none; }
+.bio-contact a:hover { text-decoration: underline; }
+.career {
+  width: min(94%, 900px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+}
+.career h2 { margin-bottom: 20px; font-size: clamp(1.65rem, 2.5vw, 2.25rem); letter-spacing: -.035em; }
+.experience-list { display: grid; gap: 24px; list-style: none; padding: 0; margin: 0; }
+.event-card { border-top: 1px solid var(--line); padding-top: 12px; break-inside: avoid; }
+.event-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#education .dates { color: var(--study); }
+#appointments .dates { color: var(--work); }
+.institution-mark {
+  display: block;
+  width: max-content;
+  max-width: min(100%, 6.5em);
+  height: 2.25em;
+  object-fit: contain;
+  margin: 0;
+  background: white;
+  border-radius: 3px;
+  padding: 2px;
+}
+.institution-mark[src$="/sysu.png"] { background: #005c44; padding: 5px 6px; }
+.dates { font-size: .92em; line-height: 1.6; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.event-card h3 { margin: .5em 0 .12em; line-height: 1.32; font-size: 1.25em; }
+.school { font-weight: 600; font-size: 1em; line-height: 1.5; }
+.event-card p, .event-card a { margin-top: .6em; font-size: 1em; line-height: 1.55; color: var(--muted); }
+.event-card a { display: inline-block; color: var(--teal); }
+@media (max-width: 680px) {
+  .biography {
+    grid-template-columns: clamp(72px, 21vw, 124px) minmax(0, 1fr);
+    grid-template-areas: "portrait identity" "bio bio" "contact contact";
+    column-gap: 16px;
+    align-items: center;
+  }
+  .biography h1 { font-size: clamp(1.8rem, 5.6vw, 2.4rem); margin-bottom: 6px; }
+  .appointment, .department { font-size: 1rem; }
+}
+@media (max-width: 680px) {
+  .career { grid-template-columns: 1fr; }
+}
+@media print {
+  .profile-shell { display: block; width: auto; }
+  .career { margin-top: 2em; }
+}
