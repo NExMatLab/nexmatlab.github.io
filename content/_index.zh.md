@@ -6,7 +6,9 @@ weight = 0
   welcome = "欢迎来到 NExMat Lab"
 
 [params.invitation]
-  title = "加入我们与科研合作"
+  title = """加入我们
+&
+科研合作"""
   applications = "欢迎对极端环境合金感兴趣的**博士生申请者**和**访问学者**申请加入课题组。"
   collaboration = "我们欢迎科研合作。如果您有想共同研究的问题，欢迎来信交流。"
   contact = "给馬衎发邮件"

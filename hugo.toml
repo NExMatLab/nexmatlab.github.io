@@ -1,6 +1,6 @@
 baseURL = 'https://nexmatlab.github.io/'
 title = 'NExMat Lab'
-defaultContentLanguage = 'zh'
+defaultContentLanguage = 'en'
 disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap']
 [languages.zh]
   label = '中文'

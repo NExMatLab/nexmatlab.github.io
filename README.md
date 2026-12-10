@@ -2,7 +2,7 @@
 
 ## 在 Mac 上预览
 
-在 Finder 中双击「预览网站.command」。保留打开的终端窗口，浏览器会打开 http://127.0.0.1:1313/ 。英文入口为 http://127.0.0.1:1313/en/ 。如果预览已经在运行，直接打开地址即可。在启动服务器的终端按 Control-C 可关闭预览。
+在 Finder 中双击「预览网站.command」。保留打开的终端窗口，浏览器会打开 http://127.0.0.1:1313/ 。中文入口为 http://127.0.0.1:1313/zh/ 。如果预览已经在运行，直接打开地址即可。在启动服务器的终端按 Control-C 可关闭预览。
 
 本机的 Hugo 0.172.0 位于 .local/hugo。换电脑或从 GitHub 克隆时，请从 [Hugo 官方发行页](https://github.com/gohugoio/hugo/releases/tag/v0.172.0) 安装对应系统版本，再在项目目录运行 hugo server。
 
@@ -19,6 +19,6 @@
 
 ## 构建静态网页
 
-在本机运行 `.local/hugo --minify` 可生成正式站点文件到 `public/`。发布仓库为 `NExMatLab/nexmatlab.github.io`。在仓库的 Settings → Pages 将 Source 设为 GitHub Actions。推送到 `main` 后，GitHub 会按照 `.github/workflows/pages.yaml` 自动构建和发布。中文首页为 `https://nexmatlab.github.io/`，英文首页为 `https://nexmatlab.github.io/en/`。
+在本机运行 `.local/hugo --minify` 可生成正式站点文件到 `public/`。发布仓库为 `NExMatLab/nexmatlab.github.io`。在仓库的 Settings → Pages 将 Source 设为 GitHub Actions。推送到 `main` 后，GitHub 会按照 `.github/workflows/pages.yaml` 自动构建和发布。英文首页为 `https://nexmatlab.github.io/`，中文首页为 `https://nexmatlab.github.io/zh/`。
 
 个人页简介分别在 content/kan-ma.zh.md 和 content/kan-ma.en.md。教育与工作时间线共用 data/career.yaml；每段经历只填写一次起止年月，分别维护中英文职务、机构和说明。两类经历按开始年月合并降序排列，同月开始的经历在轴线两侧共用一行。持续至今的经历省略 end。logo 字段为 static/images/institutions/ 中的文件名。
