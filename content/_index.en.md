@@ -6,7 +6,9 @@ weight = 0
   welcome = "Welcome to NExMat Lab"
 
 [params.invitation]
-  title = "Join the lab or collaborate with us"
+  title = """Join the lab
+&
+Collaborate with us"""
   applications = "We welcome applications from **prospective PhD students** and **visiting scholars** interested in alloys for extreme environments."
   collaboration = "We welcome research collaborations. If you have an idea for a joint project, we’d like to hear from you."
   contact = "Email Kan Ma"
