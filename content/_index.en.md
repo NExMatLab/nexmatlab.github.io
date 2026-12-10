@@ -22,7 +22,7 @@ weight = 0
   anchor = "characterization"
   title = "Advanced characterization"
   image = "images/tem-apt.svg"
-  alt = "TEM electron diffraction (left): an electron beam passes through a crystal and produces a spot pattern. APT field evaporation (right): ions leave the needle tip together in five successive layers and strike a position-sensitive detector."
+  alt = "TEM electron diffraction (left): the crystal tilts back and forth in the electron beam. Reflections on opposite sides brighten and fade with the tilt while the transmitted spot stays fixed. APT field evaporation (right): ions leave the needle tip together in five successive layers and strike a position-sensitive detector."
   summary = "We use microscopy to track how elements redistribute, precipitates evolve and defects form during oxidation and irradiation."
 +++
 
