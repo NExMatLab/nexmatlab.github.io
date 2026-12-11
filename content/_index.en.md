@@ -28,4 +28,4 @@ Collaborate with us"""
   summary = "We use microscopy to track how elements redistribute, precipitates evolve and defects form during oxidation and irradiation."
 +++
 
-Developing materials that outperform today’s best high-temperature and nuclear materials remains a bottleneck for advanced nuclear and power-generation systems. ***NExMat** Lab* aims to develop **NE**xt-generation **Mat**erials for a low-carbon and sustainable future. We use advanced characterization to understand how materials degrade under extreme conditions, then apply those insights to guide intelligent alloy design.
+Developing materials that outperform today’s best high-temperature and nuclear materials remains a bottleneck for advanced nuclear and power-generation systems. ***NExMat** Lab* aims to develop **NEx**t-generation **Mat**erials for a low-carbon and sustainable future. We use advanced characterization to understand how materials degrade under extreme conditions, then apply those insights to guide intelligent alloy design.
