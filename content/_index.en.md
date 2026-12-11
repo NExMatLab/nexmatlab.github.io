@@ -28,4 +28,4 @@ Collaborate with us"""
   summary = "We use microscopy to track how elements redistribute, precipitates evolve and defects form during oxidation and irradiation."
 +++
 
-At NExMat Lab, we study structural alloys for extreme environments and design new compositions for future fission and fusion reactors. We are developing a new approach to alloy design in which machine learning and thermodynamic calculations guide our experiments, and the results inform the next round of predictions. Using advanced characterization techniques, we investigate how defects form and interact, what drives phase transformations, and how these processes affect alloy strength and stability.
+Developing materials that outperform today’s best high-temperature and nuclear materials remains a bottleneck for advanced nuclear and power-generation systems. ***NExMat** Lab* aims to develop **NE**xt-generation **Mat**erials for a low-carbon and sustainable future. We use advanced characterization to understand how materials degrade under extreme conditions, then apply those insights to guide intelligent alloy design.
